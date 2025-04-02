@@ -28,11 +28,15 @@ public class BarreOutils {
 	}
 	
 	@FXML void jouer() {
-		FXMLLoader loader = new FXMLLoader(Ressources.trouveFXML("JeuPrincipale.fxml"));
-		loader.setController(new JeuPrincipale(gestionJeu,options,primaryStage));
-		BorderPane borderPane = loader.load();
-		borderPane.setTop(barre);
-		primaryStage.getScene().setRoot(borderPane);
+		try {
+			FXMLLoader loader = new FXMLLoader(Ressources.trouveFXML("JeuPrincipale.fxml"));
+			loader.setController(new JeuPrincipale(gestionJeu,options,primaryStage));
+			BorderPane borderPane = loader.load();
+			borderPane.setTop(barre);
+			primaryStage.getScene().setRoot(borderPane);
+		}catch(IOException e) {
+			e.printStackTrace();
+		}
 	}
 	
 	@FXML void quitter() {
