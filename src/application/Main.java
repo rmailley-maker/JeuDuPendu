@@ -52,10 +52,12 @@ public class Main extends Application {
 	public void init() {
 		options=new Options();
 		//gestionJeu = new GestionJeu(options.getDictionnaire().getNomDeFichier());
-		try {
+		/*try {
 			gestionJeu = new GestionJeu(Ressources.trouveDictionnaire("nourriture.txt"));
+			
 		}catch(IOException e) {
 			e.printStackTrace();
-		}
+		}*/
+		gestionJeu = null;
 	}
 }
