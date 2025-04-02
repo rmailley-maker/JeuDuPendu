@@ -1,1 +1,6 @@
-/* JavaFX CSS - Leave this comment until you have at least create one rule which uses -fx-Property */
+#titre{
+	-fx-font-size:50 px;
+	-fx-text-fill:rgb(153, 76, 0);
+	-fx-font-family:Georgia;
+	-fx-font-weight:bold;
+}

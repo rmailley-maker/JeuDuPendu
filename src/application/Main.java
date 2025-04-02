@@ -11,6 +11,7 @@ import javafx.scene.layout.VBox;
 
 
 public class Main extends Application {
+	
 	@Override
 	public void start(Stage primaryStage) {
 		try {
@@ -23,7 +24,7 @@ public class Main extends Application {
 			VBox vbox=loader2.load();
 			
 			vbox.getChildren().add(grid);
-			Scene scene = new Scene(vbox,400,400);
+			Scene scene = new Scene(vbox,700,400);
 			
 			scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
 			primaryStage.setScene(scene);
