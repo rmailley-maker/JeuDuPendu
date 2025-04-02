@@ -1,9 +1,14 @@
 package application;
 	
+import java.io.IOException;
+
+import application.controleurs.BarreOutils;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.stage.Stage;
+import metier.Options;
 import metier.Ressources;
+import metier.codeclient.GestionJeu;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
@@ -12,14 +17,18 @@ import javafx.scene.layout.VBox;
 
 
 public class Main extends Application {
-	
+	private GestionJeu gestionJeu;
+	private Options options;
 	@Override
 	public void start(Stage primaryStage) {
 		try {
-			FXMLLoader loader1=new FXMLLoader(Ressources.trouveFXML("BarreOutils.fxml"));
-			Pane root=loader1.load();
+			FXMLLoader loaderBarreOutils=new FXMLLoader(Ressources.trouveFXML("BarreOutils.fxml"));
+			loaderBarreOutils.setController(new BarreOutils(gestionJeu,options,primaryStage));
+			Pane root=loaderBarreOutils.load();
+			
 			
 			GridPane grid=(GridPane) root.lookup("#intro");
+			
 			
 			FXMLLoader loader2=new FXMLLoader(Ressources.trouveFXML("Introduction.fxml"));
 			VBox vbox=loader2.load();
@@ -38,5 +47,15 @@ public class Main extends Application {
 	
 	public static void main(String[] args) {
 		launch(args);
+	}
+	
+	public void init() {
+		options=new Options();
+		//gestionJeu = new GestionJeu(options.getDictionnaire().getNomDeFichier());
+		try {
+			gestionJeu = new GestionJeu(Ressources.trouveDictionnaire("nourriture.txt"));
+		}catch(IOException e) {
+			e.printStackTrace();
+		}
 	}
 }
