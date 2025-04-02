@@ -3,6 +3,7 @@ package application;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.stage.Stage;
+import metier.Ressources;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
@@ -15,18 +16,18 @@ public class Main extends Application {
 	@Override
 	public void start(Stage primaryStage) {
 		try {
-			FXMLLoader loader1=new FXMLLoader(getClass().getResource("./vues/BarreOutils.fxml"));
+			FXMLLoader loader1=new FXMLLoader(Ressources.trouveFXML("BarreOutils.fxml"));
 			Pane root=loader1.load();
 			
 			GridPane grid=(GridPane) root.lookup("#intro");
 			
-			FXMLLoader loader2=new FXMLLoader(getClass().getResource("./vues/Introduction.fxml"));
+			FXMLLoader loader2=new FXMLLoader(Ressources.trouveFXML("Introduction.fxml"));
 			VBox vbox=loader2.load();
 			
 			vbox.getChildren().add(grid);
 			Scene scene = new Scene(vbox,700,400);
 			
-			scene.getStylesheets().add(getClass().getResource("application.css").toExternalForm());
+			scene.getStylesheets().add(Ressources.trouveCSS("application.css"));
 			primaryStage.setScene(scene);
 			primaryStage.show();
 			
