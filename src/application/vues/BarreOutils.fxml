@@ -22,9 +22,9 @@
                      </image></ImageView>
                </graphic>
             </Button>
-            <Button mnemonicParsing="false">
+            <Button mnemonicParsing="false" onAction="#quitter">
                <graphic>
-                  <ImageView fitHeight="40.0" fitWidth="40.0" onDragDetected="#quitter" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../../../images/quitter.png" />
                      </image></ImageView>
