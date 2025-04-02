@@ -1,13 +1,13 @@
-package application;
+package application.controleurs;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 
-public class ControleurBarreOutils {
+public class BarreOutils {
 	
-	public ControleurBarreOutils() {
+	public BarreOutils() {
 		
 	}
 	

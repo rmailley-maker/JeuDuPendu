@@ -15,12 +15,12 @@ public class Main extends Application {
 	@Override
 	public void start(Stage primaryStage) {
 		try {
-			FXMLLoader loader1=new FXMLLoader(getClass().getResource("/vues/barre_outil.fxml"));
+			FXMLLoader loader1=new FXMLLoader(getClass().getResource("./vues/BarreOutils.fxml"));
 			Pane root=loader1.load();
 			
 			GridPane grid=(GridPane) root.lookup("#intro");
 			
-			FXMLLoader loader2=new FXMLLoader(getClass().getResource("/vues/introduction.fxml"));
+			FXMLLoader loader2=new FXMLLoader(getClass().getResource("./vues/Introduction.fxml"));
 			VBox vbox=loader2.load();
 			
 			vbox.getChildren().add(grid);
