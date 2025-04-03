@@ -9,13 +9,14 @@ import javafx.scene.control.RadioButton;
 import javafx.scene.control.Slider;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.VBox;
+import javafx.util.Callback;
 import metier.Options;
 
 
 /**
  * Contrôleur de la fenêtre modale personnalisée d'Options paramétrables.
  */
-public class DialogueOptions {
+public class DialogueOptions extends ControleurAvecFondDeCouleur {
 	private Options options;
 	/*
 	 * Scenebuilder ne permet pas la création d'un ToggleGroup sans
@@ -29,12 +30,17 @@ public class DialogueOptions {
 	@FXML private Slider tailleDePoliceDuMot;
 	@FXML private ChoiceBox<Options.Dictionnaire> dictionnaire;
 	@FXML private VBox vboxBoutonsRadio;
+	@FXML private VBox pane;
 
 	public DialogueOptions(Options options) {
+		super(options);
 		this.options = options;
 	}
 
-	@FXML private void initialize() {
+	@Override
+	@FXML
+	protected void initialize() {
+		super.initialize();
 		this.tailleDePoliceDuMot.setValue(this.options.getTailleDePoliceDuMot());
 		this.tailleDePoliceDuMot.setMax(Options.TAILLE_DE_POLICE_MAXIMALE);
 		this.tailleDePoliceDuMot.setMin(Options.TAILLE_DE_POLICE_MINIMALE);

@@ -13,7 +13,7 @@ import javafx.stage.Stage;
 import metier.*;
 import metier.codeclient.GestionJeu;
 
-public class JeuPrincipale {
+public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 
 	
 	private Stage primaryStage;
@@ -25,6 +25,7 @@ public class JeuPrincipale {
 	
 	
 	public JeuPrincipale(GestionJeu gestionJeu, Options options, Stage primaryStage) {
+		super(options);
 		this.primaryStage = primaryStage;
 		this.gestionJeu = gestionJeu;
 		this.options = options;
@@ -69,10 +70,8 @@ public class JeuPrincipale {
 		
 	}
 
-	@FXML private void initialize() {
-		
-		
-		
+	@FXML protected void initialize() {
+		super.initialize();
 	}
 	
 	

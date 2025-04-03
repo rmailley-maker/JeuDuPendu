@@ -2,6 +2,7 @@ package application.controleurs;
 
 import java.io.IOException;
 
+import application.Utilitaires;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -49,6 +50,8 @@ public class BarreOutils {
 	
 	@FXML void ouvrirDialogueOptions() {
 		Dialog<ButtonType> dialog = new Dialog<>();
+		Utilitaires.changerCouleurDeFondAPartirDOptions(dialog.getDialogPane(), options);
+
 		dialog.setTitle("Jeu du pendu - Configurer les options paramétrables");
 		dialog.setHeaderText("");
 
@@ -75,13 +78,18 @@ public class BarreOutils {
 								controleurDialogueOptions.getTailleDePoliceDuMot());
 						options.setDictionnaire(
 								controleurDialogueOptions.getDictionnaire());
-						return typeBoutton;
-					}
-					if (typeBoutton == typeBoutonReinitialiser) {
+					} else if (typeBoutton == typeBoutonReinitialiser) {
 						options.reinitialiser();
-						return typeBoutton;
+					} else {
+						typeBoutton = null;
 					}
-					return null;
+					if (typeBoutton != null) {
+						Utilitaires.changerCouleurDeFondAPartirDOptions(
+								primaryStage.getScene().getRoot(),
+								options);
+					}
+
+					return typeBoutton;
 				}
 			});
 			dialog.showAndWait();
