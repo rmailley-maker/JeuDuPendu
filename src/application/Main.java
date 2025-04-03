@@ -34,7 +34,7 @@ public class Main extends Application {
 			VBox vbox=loader2.load();
 			
 			vbox.getChildren().add(grid);
-			Scene scene = new Scene(vbox,700,400);
+			Scene scene = new Scene(vbox,700,600);
 			
 			scene.getStylesheets().add(Ressources.trouveCSS("application.css"));
 			primaryStage.setScene(scene);
