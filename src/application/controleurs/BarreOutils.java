@@ -92,6 +92,7 @@ public class BarreOutils {
 					return typeBoutton;
 				}
 			});
+			dialog.getDialogPane().getStylesheets().add(Ressources.trouveCSS("dialog.css"));
 			dialog.showAndWait();
 		} catch (Exception e) {
 			e.printStackTrace();
