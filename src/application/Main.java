@@ -3,6 +3,7 @@ package application;
 import java.io.IOException;
 
 import application.controleurs.BarreOutils;
+import application.controleurs.Introduction;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.stage.Stage;
@@ -10,7 +11,6 @@ import metier.Options;
 import metier.Ressources;
 import metier.codeclient.GestionJeu;
 import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
@@ -30,8 +30,9 @@ public class Main extends Application {
 			GridPane grid=(GridPane) root.lookup("#intro");
 			
 			
-			FXMLLoader loader2=new FXMLLoader(Ressources.trouveFXML("Introduction.fxml"));
-			VBox vbox=loader2.load();
+			FXMLLoader loaderIntroduction = new FXMLLoader(Ressources.trouveFXML("Introduction.fxml"));
+			loaderIntroduction.setController(new Introduction(options));
+			VBox vbox = loaderIntroduction.load();
 			
 			vbox.getChildren().add(grid);
 			Scene scene = new Scene(vbox,700,600);
