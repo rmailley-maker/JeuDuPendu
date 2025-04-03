@@ -28,6 +28,6 @@ final public class Ressources {
 	}
 
 	public static String trouveDictionnaire(String nom) {
-		return Main.class.getResource("../../dictionnaires/" + nom).getPath();
+		return Main.class.getResource("../dictionnaires/" + nom).getPath();
 	}
 }
