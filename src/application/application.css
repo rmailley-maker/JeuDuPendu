@@ -1,6 +1,31 @@
 #titre{
 	-fx-font-size:50 px;
+	-fx-font-weight:bold;
+}
+
+#buttonImage{
+	-fx-background-color:transparent;
+}
+
+.button{
+	-fx-background-color:rgb(160, 82, 45);
+	-fx-text-fill:white;
+	-fx-font-weight:bold;
+	-fx-font-size:14px;
+	-fx-font-family:Georgia;
+}
+
+#vboxIntro{
+	-fx-background-image:url("@../../../../images/intro_pendu.png");
+	-fx-background-size:130%;
+}
+
+.label{
 	-fx-text-fill:rgb(153, 76, 0);
 	-fx-font-family:Georgia;
-	-fx-font-weight:bold;
+	-fx-font-size:15px;
+}
+
+.tool-bar{
+	-fx-background-color:rgb(255,179,102);
 }

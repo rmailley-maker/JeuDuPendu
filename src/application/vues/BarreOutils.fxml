@@ -14,7 +14,7 @@
    <children>
       <ToolBar fx:id="barre" layoutY="1.0" prefHeight="45.0" prefWidth="600.0">
         <items>
-          <Button mnemonicParsing="false" onAction="#jouer">
+          <Button id="buttonImage" mnemonicParsing="false" onAction="#jouer">
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -22,7 +22,7 @@
                      </image></ImageView>
                </graphic>
             </Button>
-            <Button mnemonicParsing="false" onAction="#quitter">
+            <Button id="buttonImage" mnemonicParsing="false" onAction="#quitter">
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -30,7 +30,7 @@
                      </image></ImageView>
                </graphic>
             </Button>
-            <Button mnemonicParsing="false" onAction="#ouvrirParametres">
+            <Button id="buttonImage" mnemonicParsing="false" onAction="#ouvrirParametres">
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -38,7 +38,7 @@
                      </image></ImageView>
                </graphic>
             </Button>
-            <Button mnemonicParsing="false" onAction="#ouvrirSupport">
+            <Button id="buttonImage" mnemonicParsing="false" onAction="#ouvrirSupport">
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -62,7 +62,7 @@
         </rowConstraints>
          <children>
             <Label text="Règles et support" />
-            <Button mnemonicParsing="false" onAction="#ouvrirSupport" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+            <Button id="buttonImage" mnemonicParsing="false" onAction="#ouvrirSupport" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                <graphic>
                   <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -70,7 +70,7 @@
                      </image></ImageView>
                </graphic>
             </Button>
-            <Button mnemonicParsing="false" onAction="#ouvrirParametres" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+            <Button id="buttonImage" mnemonicParsing="false" onAction="#ouvrirParametres" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                <graphic>
                   <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                      <image>
