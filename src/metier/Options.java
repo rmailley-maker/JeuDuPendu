@@ -7,22 +7,18 @@ package metier;
 public class Options {
 	public enum Couleur {
 		BRUN_CLAIR("Brun clair") {
-			// TODO: faire un choix de couleur approprié
 			public String getCouleurHexadecimale() {
-				return "#000000";
+				return "#FFE6CC";
 			}
-
 		},
 		BLEU_CLAIR("Bleu clair") {
-			// TODO: faire un choix de couleur approprié
 			public String getCouleurHexadecimale() {
-				return "#000000";
+				return "#DAE8FC";
 			}
 		},
 		VERT_CLAIR("Vert clair") {
-			// TODO: faire un choix de couleur approprié
 			public String getCouleurHexadecimale() {
-				return "#000000";
+				return "#82B366";
 			}
 		};
 
@@ -35,6 +31,8 @@ public class Options {
 		public String getTexte() {
 			return this.texte;
 		}
+
+		public abstract String getCouleurHexadecimale();
 	};
 
 	public enum Dictionnaire {
@@ -69,6 +67,8 @@ public class Options {
 		public String toString() {
 			return this.getTexte();
 		}
+
+		public abstract String getNomDeFichier();
 	};
 
 	private Couleur couleurDuFond;
