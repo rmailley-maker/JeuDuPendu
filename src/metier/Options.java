@@ -11,6 +11,7 @@ public class Options {
 			public String getCouleurHexadecimale() {
 				return "#000000";
 			}
+
 		},
 		BLEU_CLAIR("Bleu clair") {
 			// TODO: faire un choix de couleur approprié
@@ -62,11 +63,20 @@ public class Options {
 		public String getTexte() {
 			return this.texte;
 		}
+
+		// Redondance car utilisé par ChoiceBox pour
+		// déterminer le texte d'affichage d'un item.
+		public String toString() {
+			return this.getTexte();
+		}
 	};
 
 	private Couleur couleurDuFond;
 	private int tailleDePoliceDuMot;
 	private Dictionnaire dictionnaire;
+
+	public static int TAILLE_DE_POLICE_MINIMALE = 5;
+	public static int TAILLE_DE_POLICE_MAXIMALE = 55;
 
 	public Options() {
 		this.reinitialiser();
@@ -74,7 +84,7 @@ public class Options {
 
 	public void reinitialiser() {
 		this.setCouleurDuFond(Couleur.BRUN_CLAIR);
-		this.setTailleDePoliceDuMot(25);
+		this.setTailleDePoliceDuMot(30);
 		this.setDictionnaire(Dictionnaire.NOURRITURE);
 	}
 
@@ -91,8 +101,10 @@ public class Options {
 	}
 
 	public void setTailleDePoliceDuMot(int tailleDePoliceDuMot) {
-		if (tailleDePoliceDuMot < 0) {
-			tailleDePoliceDuMot = 0;
+		if (tailleDePoliceDuMot < TAILLE_DE_POLICE_MINIMALE) {
+			tailleDePoliceDuMot = TAILLE_DE_POLICE_MINIMALE;
+		} else if (tailleDePoliceDuMot > TAILLE_DE_POLICE_MAXIMALE) {
+			tailleDePoliceDuMot = TAILLE_DE_POLICE_MAXIMALE;
 		}
 		this.tailleDePoliceDuMot = tailleDePoliceDuMot;
 	}
