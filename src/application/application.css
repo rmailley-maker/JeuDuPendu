@@ -29,3 +29,8 @@
 .tool-bar{
 	-fx-background-color:rgb(255,179,102);
 }
+
+.tooltip{
+	-fx-background-color:white;
+	-fx-text-fill:black;
+}
