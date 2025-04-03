@@ -37,7 +37,7 @@
                   <Tooltip text="Quitter" />
                </tooltip>
             </Button>
-            <Button id="buttonImage" mnemonicParsing="false" onAction="#ouvrirParametres">
+            <Button mnemonicParsing="false" onAction="#ouvrirDialogueOptions">
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -83,7 +83,7 @@
                      </image></ImageView>
                </graphic>
             </Button>
-            <Button id="buttonImage" mnemonicParsing="false" onAction="#ouvrirParametres" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+            <Button mnemonicParsing="false" onAction="#ouvrirDialogueOptions" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                <graphic>
                   <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                      <image>

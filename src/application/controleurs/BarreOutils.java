@@ -7,10 +7,14 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ButtonBar.ButtonData;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.Dialog;
 import javafx.scene.control.ToolBar;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.util.Callback;
 import metier.Options;
 import metier.Ressources;
 import metier.codeclient.GestionJeu;
@@ -43,10 +47,49 @@ public class BarreOutils {
 		Platform.exit();
 	}
 	
-	@FXML void ouvrirParametres() {
-		
+	@FXML void ouvrirDialogueOptions() {
+		Dialog<ButtonType> dialog = new Dialog<>();
+		dialog.setTitle("Jeu du pendu - Configurer les options paramétrables");
+		dialog.setHeaderText("");
+
+		try {
+			FXMLLoader loader = new FXMLLoader(Ressources.trouveFXML("DialogueOptions.fxml"));
+			DialogueOptions controleurDialogueOptions = new DialogueOptions(this.options);
+			loader.setController(controleurDialogueOptions);
+			VBox racine = loader.load();
+			dialog.getDialogPane().setContent(racine);
+
+			ButtonType typeBoutonValider = new ButtonType("Valider", ButtonData.OK_DONE);
+			ButtonType typeBoutonAnnuler = new ButtonType("Annuler", ButtonData.CANCEL_CLOSE);
+			ButtonType typeBoutonReinitialiser =
+					new ButtonType("Réinitialiser", ButtonData.OTHER);
+			dialog.getDialogPane().getButtonTypes()
+					.addAll(typeBoutonValider, typeBoutonAnnuler, typeBoutonReinitialiser);
+			dialog.setResultConverter(new Callback<ButtonType, ButtonType>() {
+				@Override
+				public ButtonType call(ButtonType typeBoutton) {
+					if (typeBoutton == typeBoutonValider) {
+						options.setCouleurDuFond(
+								controleurDialogueOptions.getCouleurDeFond());
+						options.setTailleDePoliceDuMot(
+								controleurDialogueOptions.getTailleDePoliceDuMot());
+						options.setDictionnaire(
+								controleurDialogueOptions.getDictionnaire());
+						return typeBoutton;
+					}
+					if (typeBoutton == typeBoutonReinitialiser) {
+						options.reinitialiser();
+						return typeBoutton;
+					}
+					return null;
+				}
+			});
+			dialog.showAndWait();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
-	
+
 	@FXML void ouvrirSupport() {
 		Alert support = new Alert(AlertType.INFORMATION);
 		support.setTitle("Règles et support");
