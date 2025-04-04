@@ -7,7 +7,8 @@ import application.Main;
 /**
  * Classe de méthodes statiques permettant de trouver les chemins
  * des différentes ressources nécessaires au bon fonctionnement du
- * programme et utilisant le module Main comme chemin de recherche de base.
+ * programme et utilisant le module application.Main comme
+ * chemin de recherche de base.
  * <p>
  * Note: toutes les méthodes de cette classe peuvent renvoyer null ou
  *       échouer avec une RuntimeException, ce qui n'est pas un
@@ -19,15 +20,45 @@ final public class Ressources {
 	private Ressources() {
 	}
 
+	/**
+	 * Trouve l'URL utilisée par FXMLLoader pour charger une vue.
+	 *
+	 * @param nom nom de la vue à charger, avec son extension .fxml
+	 * @return l'URL de la vue
+	 */
 	public static URL trouveFXML(String nom) {
 		return Main.class.getResource("vues/" + nom);
 	}
 
+	/**
+	 * Trouve le chemin d'un fichier CSS à charger.
+	 *
+	 * @param nom nom du fichier CSS à charger, avec son extension .css
+	 * @return le chemin du fichier CSS
+	 */
 	public static String trouveCSS(String nom) {
 		return Main.class.getResource(nom).toExternalForm();
 	}
 
+	/**
+	 * Trouve le chemin du dictionnaire à charger.
+	 *
+	 * @param nom nom du fichier à charger, avec son extension .txt
+	 * @return le chemin du fichier de dictionnaire
+	 */
 	public static String trouveDictionnaire(String nom) {
 		return Main.class.getResource("../dictionnaires/" + nom).getPath();
 	}
+
+	/**
+	 * Trouve le chemin de l'image à charger.
+	 *
+	 * @param nom nom du fichier d'image à charger, avec son extension
+	 * @return le chemin du fichier d'image
+	 */
+	public static String trouveImage(String nom) {
+		return Main.class.getResource("../image/" + nom).getPath();
+	}
+
+
 }
