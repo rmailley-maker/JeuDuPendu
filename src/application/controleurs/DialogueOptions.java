@@ -47,10 +47,13 @@ public class DialogueOptions extends ControleurAvecFondDeCouleur {
 
 		// Remplissage des Controls JavaFX en fonction des valeurs possibles
 		// que peuvent prendre les énumérations de Options.
+		int j=0;
         this.groupeBoutonsCouleurDeFond = new ToggleGroup();
 		for (Options.Couleur couleur: Options.Couleur.values()) {
+			j++;
 			RadioButton boutonRadio = new RadioButton(couleur.getTexte());
 			boutonRadio.setUserData(couleur);
+			boutonRadio.setId("id"+j);
 			boutonRadio.setToggleGroup(groupeBoutonsCouleurDeFond);
 			if (this.options.getCouleurDuFond().equals(couleur)) {
 				boutonRadio.setSelected(true);

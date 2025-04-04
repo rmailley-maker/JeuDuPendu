@@ -38,12 +38,20 @@
 	-fx-font-family:Georgia;
 }
 
-.radio-button:first-child .radio{
-	-fx-background-color:blue;
-}
 
 .radio-button > .text{
 	-fx-text-fill:rgb(153, 76, 0);
 	-fx-font-family:Georgia;
 	-fx-font-size:12px;
+}
+#id1 .radio .dot{
+	-fx-background-color:rgb(255, 230, 204);
+}
+
+#id2 .radio .dot{
+	-fx-background-color:rgb(218, 232, 252);
+}
+
+#id3 .radio .dot{
+	-fx-background-color:rgb(130, 179, 102);
 }
