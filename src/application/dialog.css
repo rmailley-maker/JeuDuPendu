@@ -18,6 +18,7 @@
 
 }
 
+
 .tab-header-background {
     -fx-background-color:transparent
 }
@@ -27,6 +28,8 @@
 	-fx-font-weight:bold;
 	-fx-font-size:14px;
 	-fx-font-family:Georgia;
+    -fx-alignment: CENTER;
+    -fx-pref-width: 200.0;
 }
 
 .tab:selected{
