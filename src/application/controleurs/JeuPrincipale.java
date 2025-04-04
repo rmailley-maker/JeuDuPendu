@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Vector;
 
+import application.Utilitaires;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -19,6 +20,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import metier.*;
 import metier.codeclient.GestionJeu;
@@ -58,6 +60,7 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 		}
 		zoneDeNotification.setText("");
 		gestionJeu.InitialiserPartie();
+		Utilitaires.changerTailleDePolice(labelMotADeviner, options.getTailleDePoliceDuMot());
 		actualiserAffichageMot();
 		
 	}
