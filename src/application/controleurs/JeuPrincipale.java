@@ -98,6 +98,7 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 			chargerEcranDeFin(false);
 		} else {
 			actualiserBarreDeVie();
+			actualiserDessinPendu();
 			String messageLettreIncorrecte = "Ho non " + gestionJeu.getNomJoueur() + ", la lettre que tu as entrée n'est pas dans le mot.";
 			zoneDeNotification.setText(messageLettreIncorrecte);
 		}
@@ -177,8 +178,8 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 	private void actualiserDessinPendu() {
 		String nomImage = (getPointDeVie() - 1) + "vie.png";
 		
-		//Image dessinPendu = new Image(Ressources.trouverImage(nomImage));
-		//imageViewPendu.setImage(dessinPendu);
+		Image dessinPendu = new Image(Ressources.trouveImage(nomImage));
+		imageViewPendu.setImage(dessinPendu);
 	}
 
 }
