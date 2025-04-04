@@ -7,6 +7,7 @@ import java.util.Vector;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -15,6 +16,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ToolBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
@@ -36,47 +38,14 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 	public JeuPrincipale(GestionJeu gestionJeu, Options options, Stage primaryStage) {
 		super(options);
 		this.primaryStage = primaryStage;
-		if(gestionJeu == null) {
-			try {
-				gestionJeu = new GestionJeuTest(null);
-			} catch (Exception e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-		}
 		this.gestionJeu = gestionJeu;
 		this.options = options;
 	}
 	
-	private class GestionJeuTest extends GestionJeu {
-
-		public GestionJeuTest(String nomDico) throws IOException {
-			super(nomDico);
-			
-		}
-		
-		@Override
-		public void ConstruireDico(String nomDico) {
-			
-		}
-		
-	}
 
 	@FXML
 	protected void initialize() {
 		super.initialize();
-		if(zoneDeNotification == null) {
-			System.out.println("zone de notification null");
-		}
-		
-		if(barreDeVie == null) {
-			System.out.println("barre de vie null");
-		}
-		
-		if(labelMotADeviner == null) {
-			System.out.println("Label mot à deviner null");
-		}
-		
 		
 		ImageView premierCoeur = (ImageView)barreDeVie.getChildren().getLast();
 		for(int i=1;i<=gestionJeu.getNbMaxErreurs();i++) {
@@ -88,21 +57,9 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 			
 		}
 		zoneDeNotification.setText("");
-		gestionJeu.setDico(dictionnaireDeTest());
 		gestionJeu.InitialiserPartie();
-		System.out.println(gestionJeu.getMotMystere());
 		actualiserAffichageMot();
 		
-	}
-	
-	//Méthode qui sera supprimé plus tard, qui sert juste à créer un dictionnaire à tester
-	//le temps qu'on a pas résolu le problème de chargement de dictionnaire
-	private ArrayList<String> dictionnaireDeTest() {
-		ArrayList<String> dictionnaire = new ArrayList<String>();
-		dictionnaire.add("BANANE");
-		dictionnaire.add("ORDINATEUR");
-		dictionnaire.add("CHAISE");
-		return dictionnaire;
 	}
 	
 	@FXML
@@ -153,7 +110,6 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 		gestionJeu.MemoriserLettreChoisie(caractereEntree);
 
 		if (gestionJeu.ToutTrouve()) {
-			System.out.println("tout trouvé !");
 			chargerEcranDeFin(true);
 		} else {
 			actualiserAffichageMot();
@@ -164,7 +120,19 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 	}
 
 	private void chargerEcranDeFin(boolean aGagne) {
-		// TODO instanciation du controleur de l'écran de fin
+		try {
+			FXMLLoader loader = new FXMLLoader(Ressources.trouveFXML("Fin.fxml"));
+			loader.setController(new Fin(gestionJeu, options, primaryStage, aGagne));
+			BorderPane borderPane = loader.load();
+			
+			BorderPane racineActuelle = (BorderPane)(primaryStage.getScene().getRoot());
+			ToolBar toolBar = (ToolBar)racineActuelle.getTop();
+			borderPane.setTop(toolBar);
+			primaryStage.getScene().setRoot(borderPane);
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 	}
 
 	private void actualiserAffichageMot() {
@@ -209,7 +177,7 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 	private void actualiserDessinPendu() {
 		String nomImage = (getPointDeVie() - 1) + "vie.png";
 		
-		//Image dessinPendu = new Image(Ressources.trouveImage(nomImage));
+		//Image dessinPendu = new Image(Ressources.trouverImage(nomImage));
 		//imageViewPendu.setImage(dessinPendu);
 	}
 
