@@ -16,7 +16,7 @@ import metier.Options;
  * de base dont il faut hériter.
  */
 public class ControleurAvecFondDeCouleur {
-	private Options options;
+	protected Options options;
 	@FXML private Pane conteneurRacine;
 
 	protected ControleurAvecFondDeCouleur(Options options) {

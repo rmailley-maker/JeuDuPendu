@@ -8,9 +8,8 @@ import metier.codeclient.GestionJeu;
 /**
  * Contrôleur de la scène de fin du jeu
  */
-public class Fin {
+public class Fin extends ControleurAvecFondDeCouleur{
 	private GestionJeu gestionJeu;
-	private Options options;
 	private Stage primaryStage;
 	//Ce booléen permet de savoir si le joueur a gagné ou perdu.
 	//On pourra ainsi charger le message correspondant.
@@ -19,14 +18,14 @@ public class Fin {
 	private Label message;
 	
 	public Fin(GestionJeu gestionJeu, Options options, Stage primaryStage, boolean gagne) {
+		super(options);
 		this.gestionJeu = gestionJeu;
-		this.options = options;
 		this.primaryStage = primaryStage;
 		this.gagne = gagne;
 	}
 	
-	@FXML public void initialize() {
-		
+	@FXML protected void initialize() {
+		super.initialize();
 	}
 	
 	
