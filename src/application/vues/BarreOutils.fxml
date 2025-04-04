@@ -74,7 +74,7 @@
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Label text="Règles et support" />
+            <Label text="Règles et support" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
             <Button id="buttonImage" mnemonicParsing="false" onAction="#ouvrirSupport" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                <graphic>
                   <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
@@ -83,7 +83,7 @@
                      </image></ImageView>
                </graphic>
             </Button>
-            <Button id="buttonImage" mnemonicParsing="false" onAction="#ouvrirDialogueOptions" GridPane.columnIndex="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+            <Button id="buttonImage" mnemonicParsing="false" onAction="#ouvrirDialogueOptions" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
                <graphic>
                   <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                      <image>
