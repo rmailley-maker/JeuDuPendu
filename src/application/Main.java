@@ -31,7 +31,7 @@ public class Main extends Application {
 			
 			
 			FXMLLoader loaderIntroduction = new FXMLLoader(Ressources.trouveFXML("Introduction.fxml"));
-			loaderIntroduction.setController(new Introduction(options));
+			loaderIntroduction.setController(new Introduction(options, gestionJeu));
 			VBox vbox = loaderIntroduction.load();
 			
 			vbox.getChildren().add(grid);
@@ -53,12 +53,11 @@ public class Main extends Application {
 	public void init() {
 		options=new Options();
 		//gestionJeu = new GestionJeu(options.getDictionnaire().getNomDeFichier());
-		/*try {
+		try {
 			gestionJeu = new GestionJeu(Ressources.trouveDictionnaire("nourriture.txt"));
 			
 		}catch(IOException e) {
 			e.printStackTrace();
-		}*/
-		gestionJeu = null;
+		}
 	}
 }

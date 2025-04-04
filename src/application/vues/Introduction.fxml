@@ -16,7 +16,7 @@
       <HBox prefHeight="100.0" prefWidth="200.0">
          <children>
             <Label prefHeight="17.0" prefWidth="146.0" text="Entre votre nom:" />
-            <TextField fx:id="nomJoueur" text="David" />
+            <TextField fx:id="fieldNomJoueur" text="David" />
          </children>
       </HBox>
    </children>
