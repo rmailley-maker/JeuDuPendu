@@ -38,6 +38,7 @@ public class Main extends Application {
 			Scene scene = new Scene(vbox,700,600);
 			
 			scene.getStylesheets().add(Ressources.trouveCSS("application.css"));
+			primaryStage.setTitle("Jeu du pendu");
 			primaryStage.setScene(scene);
 			primaryStage.show();
 			
