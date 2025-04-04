@@ -16,7 +16,7 @@
 }
 
 #vboxIntro{
-	-fx-background-image:url("@../../../../images/intro_pendu.png");
+	-fx-background-image:url("@../../../images/intro_pendu.png");
 	-fx-background-size:130%;
 }
 

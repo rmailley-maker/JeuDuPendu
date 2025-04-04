@@ -57,7 +57,7 @@ final public class Ressources {
 	 * @return le chemin du fichier d'image
 	 */
 	public static String trouveImage(String nom) {
-		return Main.class.getResource("../images/" + nom).getPath();
+		return Main.class.getResource("../images/" + nom).toExternalForm();
 	}
 
 
