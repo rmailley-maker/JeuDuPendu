@@ -5,57 +5,47 @@ package metier;
  * Classe métier représentant les options paramétrables du jeu.
  */
 public class Options {
+	/**
+	 * Classe représentant une des trois couleurs de
+	 * fonds paramétrables dans le jeu.
+	 */
 	public enum Couleur {
-		BRUN_CLAIR("Brun clair") {
-			public String getCouleurHexadecimale() {
-				return "#FFE6CC";
-			}
-		},
-		BLEU_CLAIR("Bleu clair") {
-			public String getCouleurHexadecimale() {
-				return "#DAE8FC";
-			}
-		},
-		VERT_CLAIR("Vert clair") {
-			public String getCouleurHexadecimale() {
-				return "#82B366";
-			}
-		};
+		BRUN_CLAIR("Brun clair", "#FFE6CC"),
+		BLEU_CLAIR("Bleu clair", "#DAE8FC"),
+		VERT_CLAIR("Vert clair", "#82B366");
 
 		private final String texte;
+		private final String couleurHexadecimale;
 
-		private Couleur(String texte) {
+		private Couleur(String texte, String couleurHexadecimale) {
 			this.texte = texte;
+			this.couleurHexadecimale = couleurHexadecimale;
 		}
 
 		public String getTexte() {
 			return this.texte;
 		}
 
-		public abstract String getCouleurHexadecimale();
+		public String getCouleurHexadecimale() {
+			return this.couleurHexadecimale;
+		}
 	};
 
+	/**
+	 * Classe représentant un des trois dictionnaires
+	 * de mots paramétrables dans le jeu.
+	 */
 	public enum Dictionnaire {
-		NOURRITURE("Nourriture") {
-			public String getNomDeFichier() {
-				return "nourriture.txt";
-			}
-		},
-		ANIMAUX("Animaux") {
-			public String getNomDeFichier() {
-				return "animaux.txt";
-			}
-		},
-		PRENOMS_FRANCAIS("Prénoms français") {
-			public String getNomDeFichier() {
-				return "animaux.txt";
-			}
-		};
+		NOURRITURE("Nourriture", "nourriture.txt"),
+		ANIMAUX("Animaux", "animaux.txt"),
+		PRENOMS_FRANCAIS("Prénoms français", "prenoms_francais.txt");
 
 		private final String texte;
+		private final String nomDeFichier;
 
-		private Dictionnaire(String texte) {
+		private Dictionnaire(String texte, String nomDeFichier) {
 			this.texte = texte;
+			this.nomDeFichier = nomDeFichier;
 		}
 
 		public String getTexte() {
@@ -68,14 +58,16 @@ public class Options {
 			return this.getTexte();
 		}
 
-		public abstract String getNomDeFichier();
+		public String getNomDeFichier() {
+			return this.nomDeFichier;
+		}
 	};
 
 	private Couleur couleurDuFond;
 	private int tailleDePoliceDuMot;
 	private Dictionnaire dictionnaire;
 
-	public static int TAILLE_DE_POLICE_MINIMALE = 5;
+	public static int TAILLE_DE_POLICE_MINIMALE = 10;
 	public static int TAILLE_DE_POLICE_MAXIMALE = 55;
 
 	public Options() {
