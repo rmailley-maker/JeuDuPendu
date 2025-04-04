@@ -99,7 +99,7 @@
                         <Label text="Nombre de vies restantes :" />
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../../../images/coeur.png" />
+                              <Image url="@../../images/coeur.png" />
                            </image>
                         </ImageView>
                      </children>

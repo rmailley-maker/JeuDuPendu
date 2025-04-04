@@ -19,7 +19,7 @@
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../images/rejouer.png" />
+                        <Image url="@../../images/rejouer.png" />
                      </image></ImageView>
                </graphic>
                <tooltip>
@@ -30,7 +30,7 @@
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../images/quitter.png" />
+                        <Image url="@../../images/quitter.png" />
                      </image></ImageView>
                </graphic>
                <tooltip>
@@ -41,7 +41,7 @@
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../images/engrenage.png" />
+                        <Image url="@../../images/engrenage.png" />
                      </image></ImageView>
                </graphic>
                <tooltip>
@@ -52,7 +52,7 @@
                <graphic>
                   <ImageView fitHeight="40.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../images/support.png" />
+                        <Image url="@../../images/support.png" />
                      </image></ImageView>
                </graphic>
                <tooltip>
@@ -79,7 +79,7 @@
                <graphic>
                   <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../images/support.png" />
+                        <Image url="@../../images/support.png" />
                      </image></ImageView>
                </graphic>
             </Button>
@@ -87,7 +87,7 @@
                <graphic>
                   <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../images/engrenage.png" />
+                        <Image url="@../../images/engrenage.png" />
                      </image></ImageView>
                </graphic>
             </Button>
