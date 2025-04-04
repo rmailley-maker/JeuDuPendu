@@ -33,12 +33,12 @@
                   <Font name="Georgia" size="50.0" />
                </font>
             </Label>
-            <Label text="____" GridPane.halignment="CENTER" GridPane.rowIndex="1">
+            <Label fx:id="labelMotADeviner" text="____" GridPane.halignment="CENTER" GridPane.rowIndex="1">
                <font>
                   <Font name="Georgia Bold" size="25.0" />
                </font>
             </Label>
-            <Label text="Tu as trouvé une lettre qui est dans le mot. Félicitation {Nom} !!" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="2">
+            <Label fx:id="zoneDeNotification" text="Tu as trouvé une lettre qui est dans le mot. Félicitation {Nom} !!" textAlignment="CENTER" textOverrun="CLIP" wrapText="true" GridPane.halignment="CENTER" GridPane.rowIndex="2">
                <padding>
                   <Insets bottom="3.0" left="3.0" right="3.0" top="3.0" />
                </padding>
@@ -94,35 +94,20 @@
             </GridPane>
             <VBox prefHeight="200.0" prefWidth="100.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
                <children>
-                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+                  <HBox fx:id="barreDeVie" alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
                      <children>
                         <Label text="Nombre de vies restantes :" />
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@MeTwIKEPrkl6.png" />
-                           </image>
-                        </ImageView>
-                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@MeTwIKEPrkl6.png" />
-                           </image>
-                        </ImageView>
-                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@MeTwIKEPrkl6.png" />
-                           </image>
-                        </ImageView>
-                        <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@MeTwIKEPrkl6.png" />
+                              <Image url="@../../../images/coeur.png" />
                            </image>
                         </ImageView>
                      </children>
                   </HBox>
-                  <CheckBox mnemonicParsing="false" selected="true" text="Afficher le nombre de vies restantes" />
+                  <CheckBox fx:id="checkBoxNbVieRestante" mnemonicParsing="false" onAction="#changerAffichageBarreDeVie" selected="true" text="Afficher le nombre de vies restantes" />
                </children>
             </VBox>
-            <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.rowSpan="2" GridPane.valignment="BOTTOM" />
+            <ImageView fx:id="imageViewPendu" fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="2" GridPane.rowSpan="2" GridPane.valignment="BOTTOM" />
          </children>
          <BorderPane.margin>
             <Insets />
