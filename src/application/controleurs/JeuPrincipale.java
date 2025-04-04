@@ -149,6 +149,7 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 			} else {
 				nouvelAffichage += "_";
 			}
+			nouvelAffichage += " ";
 		}
 
 		labelMotADeviner.setText(nouvelAffichage);
