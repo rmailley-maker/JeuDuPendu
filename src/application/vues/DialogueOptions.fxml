@@ -12,6 +12,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
 <VBox fx:id="conteneurRacine" alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="220.0" prefWidth="472.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <children>
@@ -50,12 +51,12 @@
                <content>
               <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
-                        <GridPane alignment="CENTER" hgap="10.0" layoutX="49.333333333333336" layoutY="30.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="133.0" prefWidth="411.0" vgap="10.0" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="39.0" AnchorPane.rightAnchor="22.0" AnchorPane.topAnchor="20.0">
+                        <GridPane alignment="CENTER" hgap="10.0" layoutX="59.0" layoutY="14.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefHeight="117.0" prefWidth="391.0" vgap="10.0" AnchorPane.bottomAnchor="26.0" AnchorPane.leftAnchor="49.0" AnchorPane.rightAnchor="32.0" AnchorPane.topAnchor="4.0">
                           <columnConstraints>
                             <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" maxWidth="120.33331298828125" minWidth="10.0" prefWidth="120.33331298828125" />
-                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="103.3333740234375" minWidth="10.0" prefWidth="28.000020345052093" />
-                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="219.666748046875" minWidth="10.0" prefWidth="202.33331298828128" />
-                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="94.6666259765625" minWidth="10.0" prefWidth="29.000020345052064" />
+                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="103.3333740234375" minWidth="10.0" prefWidth="54.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" maxWidth="219.666748046875" minWidth="10.0" prefWidth="149.0" />
+                              <ColumnConstraints hgrow="SOMETIMES" maxWidth="94.6666259765625" minWidth="10.0" prefWidth="43.0" />
                           </columnConstraints>
                           <rowConstraints>
                             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
@@ -64,8 +65,18 @@
                            <children>
                               <Label alignment="CENTER" prefHeight="34.0" prefWidth="120.0" text="Taille de la police du mot à deviner :" textAlignment="CENTER" wrapText="true" />
                               <Label alignment="CENTER" prefHeight="34.0" prefWidth="124.0" text="Dictionnaire de mots personnalisé :" textAlignment="CENTER" wrapText="true" GridPane.rowIndex="1" />
-                              <Slider fx:id="tailleDePoliceDuMot" maxWidth="-Infinity" showTickLabels="true" showTickMarks="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+                              <Slider fx:id="tailleDePoliceDuMot" maxWidth="-Infinity" showTickLabels="true" showTickMarks="true" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="BOTTOM" />
                               <ChoiceBox fx:id="dictionnaire" maxWidth="-Infinity" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+                              <Label id="petitADuSelecteur" alignment="CENTER" text="a" textAlignment="CENTER" translateY="5.0" GridPane.columnIndex="1" GridPane.halignment="RIGHT" GridPane.valignment="BASELINE">
+                                 <font>
+                                    <Font name="DejaVu Sans Mono Bold" size="10.0" />
+                                 </font>
+                              </Label>
+                              <Label id="grandADuSelecteur" alignment="CENTER" contentDisplay="TOP" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="72.0" prefWidth="42.0" text="a" textAlignment="CENTER" GridPane.columnIndex="3" GridPane.halignment="LEFT" GridPane.valignment="BOTTOM">
+                                 <font>
+                                    <Font name="DejaVu Sans Mono Bold" size="55.0" />
+                                 </font>
+                              </Label>
                            </children>
                         </GridPane>
                      </children>

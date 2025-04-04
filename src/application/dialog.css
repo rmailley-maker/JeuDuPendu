@@ -27,6 +27,15 @@
 	-fx-background-color:rgb(160, 82, 45);
 }
 
+#petitADuSelecteur{
+	-fx-font-size:10px;
+}
+
+#grandADuSelecteur{
+	-fx-font-size:55px;
+}
+
+
 .choice-box{
 	-fx-background-color:rgb(160, 82, 45);
 }
