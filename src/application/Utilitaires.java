@@ -16,4 +16,10 @@ public class Utilitaires {
 			options.getCouleurDuFond().getCouleurHexadecimale() +
 			";");
 	}
+	
+	public static void changerTailleDePolice(Parent parent, int tailleDePolice) {
+		parent.setStyle(
+			"-fx-font-size: " + tailleDePolice + "px;");
+	}
+
 }
