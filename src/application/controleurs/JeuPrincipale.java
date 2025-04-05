@@ -67,6 +67,7 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 		}
 		zoneDeNotification.setText("");
 		gestionJeu.InitialiserPartie();
+		afficherConseilSiEllipse();
 		Utilitaires.changerTailleDePolice(labelMotADeviner, options.getTailleDePoliceDuMot());
 		actualiserAffichageMot();
 		
@@ -193,4 +194,13 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 		imageViewPendu.setImage(dessinPendu);
 	}
 
+	private void afficherConseilSiEllipse() {
+		if (options.getTailleDePoliceDuMot() > options.TAILLE_DE_POLICE_PAR_DEFAUT &&
+			gestionJeu.getMotMystere().length() > 7) {
+			zoneDeNotification.setText(
+					"Conseil: si vous voyez des ellipses('...') dans le mot à trouver, " +
+					"redimensionnez votre fenêtre pour afficher pleinement celui-ci."
+			);
+		}
+	}
 }
