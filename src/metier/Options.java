@@ -12,7 +12,7 @@ public class Options {
 	public enum Couleur {
 		BRUN_CLAIR("Brun clair", "#FFE6CC"),
 		BLEU_CLAIR("Bleu clair", "#DAE8FC"),
-		VERT_CLAIR("Vert clair", "#82B366");
+		VERT_CLAIR("Vert clair", "#D5E8D4");
 
 		private final String texte;
 		private final String couleurHexadecimale;
