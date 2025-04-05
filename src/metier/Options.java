@@ -69,6 +69,7 @@ public class Options {
 
 	public static int TAILLE_DE_POLICE_MINIMALE = 10;
 	public static int TAILLE_DE_POLICE_MAXIMALE = 55;
+	public static int TAILLE_DE_POLICE_PAR_DEFAUT = 30;
 
 	public Options() {
 		this.reinitialiser();
@@ -76,7 +77,7 @@ public class Options {
 
 	public void reinitialiser() {
 		this.setCouleurDuFond(Couleur.BRUN_CLAIR);
-		this.setTailleDePoliceDuMot(30);
+		this.setTailleDePoliceDuMot(TAILLE_DE_POLICE_PAR_DEFAUT);
 		this.setDictionnaire(Dictionnaire.NOURRITURE);
 	}
 
