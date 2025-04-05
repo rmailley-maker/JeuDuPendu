@@ -58,6 +58,13 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 			nouveauCoeur.setImage(premierCoeur.getImage());
 			
 		}
+		try {
+			gestionJeu.ChangerDico(Ressources.trouveDictionnaire(
+					options.getDictionnaire().getNomDeFichier()));
+		}
+		catch (IOException e) {
+			e.printStackTrace();
+		}
 		zoneDeNotification.setText("");
 		gestionJeu.InitialiserPartie();
 		Utilitaires.changerTailleDePolice(labelMotADeviner, options.getTailleDePoliceDuMot());
