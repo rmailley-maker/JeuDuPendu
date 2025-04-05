@@ -9,6 +9,11 @@
 	-fx-background-color:transparent;
 }
 
+#buttonImage:hover{
+	-fx-opacity: 0.70;
+}
+
+
 .button{
 	-fx-background-color:rgb(160, 82, 45);
 	-fx-text-fill:white;
@@ -17,9 +22,14 @@
 	-fx-font-family:Georgia;
 }
 
+.button:hover{
+	-fx-background-color: rgba(160, 82, 45, 0.85);
+}
+
 #vboxIntro{
 	-fx-background-image:url("@../../../images/intro_pendu.png");
 	-fx-background-size:130%;
+	-fx-background-repeat:no-repeat;
 }
 
 .label{

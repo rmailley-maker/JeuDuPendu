@@ -12,12 +12,18 @@
 	-fx-font-family:Georgia;
 }
 
+.button:hover{
+	-fx-background-color: rgba(160, 82, 45, 0.85);
+}
+
 .tab{
 	-fx-background-color:rgb(128, 128, 128);
     -fx-pref-width: 215
-
 }
 
+.tab:hover{
+	-fx-background-color:rgba(128, 128, 128, 0.85);
+}
 
 .tab-header-background {
     -fx-background-color:transparent
@@ -36,6 +42,10 @@
 	-fx-background-color:rgb(160, 82, 45);
 }
 
+.tab:selected:hover{
+	-fx-background-color:rgba(160, 82, 45, 0.85);
+}
+
 #petitADuSelecteur{
 	-fx-font-size:10px;
 }
@@ -48,6 +58,11 @@
 .choice-box{
 	-fx-background-color:rgb(160, 82, 45);
 }
+
+.choice-box:hover{
+	-fx-background-color: rgba(160, 82, 45, 0.85);
+}
+
 
 .choice-box > .label{
 	-fx-text-fill:white;

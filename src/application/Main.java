@@ -40,6 +40,8 @@ public class Main extends Application {
 			scene.getStylesheets().add(Ressources.trouveCSS("application.css"));
 			primaryStage.setTitle("Jeu du pendu");
 			primaryStage.setScene(scene);
+			primaryStage.setMinWidth(500);
+			primaryStage.setMinHeight(500);
 			primaryStage.show();
 			
 		} catch(Exception e) {
