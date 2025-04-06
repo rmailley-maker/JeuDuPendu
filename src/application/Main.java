@@ -35,7 +35,7 @@ public class Main extends Application {
 			VBox vbox = loaderIntroduction.load();
 			
 			vbox.getChildren().add(grid);
-			Scene scene = new Scene(vbox,700,600);
+			Scene scene = new Scene(vbox,800,600);
 			
 			scene.getStylesheets().add(Ressources.trouveCSS("application.css"));
 			primaryStage.setTitle("Jeu du pendu");
