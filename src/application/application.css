@@ -32,7 +32,7 @@
 	-fx-background-repeat:no-repeat;
 }
 
-.label{
+.label, .check-box{
 	-fx-text-fill:rgb(153, 76, 0);
 	-fx-font-family:Georgia;
 	-fx-font-size:15px;
@@ -53,3 +53,4 @@
 	-fx-alignment:TOP_CENTER;
 	-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 10, 0.5, 0.0, 0.0);
 }
+
