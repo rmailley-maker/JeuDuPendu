@@ -86,7 +86,7 @@
 }
 
 #id3 .radio .dot{
-	-fx-background-color:rgb(130, 179, 102);
+	-fx-background-color:rgb(213, 232, 212);
 }
 
 .radio-button:selected{
