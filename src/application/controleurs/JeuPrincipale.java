@@ -48,6 +48,7 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 	@FXML
 	protected void initialize() {
 		super.initialize();
+		primaryStage.setTitle("Jeu du pendu - Partie en cours");
 		
 		ImageView premierCoeur = (ImageView)barreDeVie.getChildren().getLast();
 		for(int i=1;i<=gestionJeu.getNbMaxErreurs();i++) {

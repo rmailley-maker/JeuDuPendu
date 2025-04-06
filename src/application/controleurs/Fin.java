@@ -44,6 +44,7 @@ public class Fin extends ControleurAvecFondDeCouleur{
 	}
 	@FXML protected void initialize() {
 		super.initialize();
+		primaryStage.setTitle("Jeu du pendu - Fin de Partie");
 		message.setWrapText(true);
 		message.setText(getCommentaire());
 	}
