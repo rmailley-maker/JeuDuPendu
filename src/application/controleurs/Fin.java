@@ -37,7 +37,7 @@ public class Fin extends ControleurAvecFondDeCouleur{
 	private String getCommentaire() {
 		int indice=(int)(Math.random()*3);
 		if(gagne) {
-			return "Félicitation "+gestionJeu.getNomJoueur()+differentsMessagesVictoires.get(indice);
+			return "Félicitations "+gestionJeu.getNomJoueur()+differentsMessagesVictoires.get(indice);
 		}else {
 			return "Oh non ! Tu as perdu "+gestionJeu.getNomJoueur()+differentsMessagesPertes.get(indice)+"\n Le mot à deviner était "+gestionJeu.getMotMystere()+".";
 		}
