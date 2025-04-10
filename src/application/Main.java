@@ -55,10 +55,10 @@ public class Main extends Application {
 	
 	public void init() {
 		options=new Options();
-		//gestionJeu = new GestionJeu(options.getDictionnaire().getNomDeFichier());
 		try {
-			gestionJeu = new GestionJeu(Ressources.trouveDictionnaire("nourriture.txt"));
-			
+			gestionJeu = new GestionJeu(
+					Ressources.trouveDictionnaire(
+							options.getDictionnaire().getNomDeFichier()));
 		}catch(IOException e) {
 			e.printStackTrace();
 		}
