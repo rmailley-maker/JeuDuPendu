@@ -1,7 +1,6 @@
 package application.controleurs;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Vector;
 
 import application.Utilitaires;
@@ -10,7 +9,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
@@ -18,9 +16,7 @@ import javafx.scene.control.ToolBar;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import metier.*;
 import metier.codeclient.GestionJeu;
@@ -29,7 +25,6 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 
 	private Stage primaryStage;
 	private GestionJeu gestionJeu;
-	private Options options;
 
 	@FXML private Label zoneDeNotification;
 	@FXML private HBox barreDeVie;
@@ -41,7 +36,6 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 		super(options);
 		this.primaryStage = primaryStage;
 		this.gestionJeu = gestionJeu;
-		this.options = options;
 	}
 	
 
@@ -200,7 +194,7 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 	}
 
 	private void afficherConseilSiEllipse() {
-		if (options.getTailleDePoliceDuMot() > options.TAILLE_DE_POLICE_PAR_DEFAUT &&
+		if (options.getTailleDePoliceDuMot() > Options.TAILLE_DE_POLICE_PAR_DEFAUT &&
 			gestionJeu.getMotMystere().length() > 7) {
 			zoneDeNotification.setText(
 					"Conseil: si vous voyez des ellipses('...') dans le mot à trouver, " +
