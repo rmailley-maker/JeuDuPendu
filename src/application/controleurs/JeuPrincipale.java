@@ -193,7 +193,7 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 	}
 	
 	private void actualiserDessinPendu() {
-		String nomImage = (getPointDeVie() - 1) + "vie.png";
+		String nomImage = (getPointDeVie() - 1) + "_erreurs_restantes.png";
 		
 		Image dessinPendu = new Image(Ressources.trouveImage(nomImage));
 		imageViewPendu.setImage(dessinPendu);
