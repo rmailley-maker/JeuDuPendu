@@ -95,16 +95,16 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 			int nbOccurenceLettre = gestionJeu.ChercherLettreDansMot(lettreChoisi.charAt(0), positionsLettre);
 
 			if (nbOccurenceLettre > 0) {
-				traitementSiLettreCorrecte(lettreChoisi.charAt(0), positionsLettre, nbOccurenceLettre);
+				traitementSiLettreCorrecte(boutonLettre, positionsLettre, nbOccurenceLettre);
 			} else {
-				traitementSiLettreIncorrecte();
+				traitementSiLettreIncorrecte(boutonLettre);
 			}
 
 		}
 
 	}
 
-	private void traitementSiLettreIncorrecte() {
+	private void traitementSiLettreIncorrecte(Button boutonAppuye) {
 		gestionJeu.MAJNbErreurs();
 		if (gestionJeu.MaxErreursDepasse()) {
 			chargerEcranDeFin(false);
@@ -113,13 +113,16 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 			actualiserDessinPendu();
 			String messageLettreIncorrecte = "Ho non " + gestionJeu.getNomJoueur() + ", la lettre que tu as entrée n'est pas dans le mot.";
 			zoneDeNotification.setText(messageLettreIncorrecte);
+			gestionJeu.MemoriserLettreChoisie(boutonAppuye.getText().charAt(0));
+			boutonAppuye.setStyle("-fx-background-color: #FF0000;");
 		}
 
 	}
 
-	private void traitementSiLettreCorrecte(char caractereEntree, Vector<Integer> positionsLettreEntree,
+	private void traitementSiLettreCorrecte(Button boutonAppuye, Vector<Integer> positionsLettreEntree,
 			int nbOccurenceLettre) {
 
+		char caractereEntree = boutonAppuye.getText().charAt(0);
 		gestionJeu.MemoriserLettreChoisie(caractereEntree);
 
 		if (gestionJeu.ToutTrouve()) {
@@ -128,6 +131,7 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 			actualiserAffichageMot();
 			String messageLettreCorrecte = "Tu as trouvé une lettre qui est correcte dans le mot, continue ainsi " + gestionJeu.getNomJoueur() + " !!";
 			zoneDeNotification.setText(messageLettreCorrecte);
+			boutonAppuye.setStyle("-fx-background-color: #00FF00;");
 		}
 
 	}
