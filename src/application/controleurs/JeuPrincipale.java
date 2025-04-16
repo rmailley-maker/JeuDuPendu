@@ -114,7 +114,7 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 			String messageLettreIncorrecte = "Ho non " + gestionJeu.getNomJoueur() + ", la lettre que tu as entrée n'est pas dans le mot.";
 			zoneDeNotification.setText(messageLettreIncorrecte);
 			gestionJeu.MemoriserLettreChoisie(boutonAppuye.getText().charAt(0));
-			boutonAppuye.setStyle("-fx-background-color: #FF0000;");
+			boutonAppuye.setStyle("-fx-background-color: #e51400;");
 		}
 
 	}
@@ -131,7 +131,7 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 			actualiserAffichageMot();
 			String messageLettreCorrecte = "Tu as trouvé une lettre qui est correcte dans le mot, continue ainsi " + gestionJeu.getNomJoueur() + " !!";
 			zoneDeNotification.setText(messageLettreCorrecte);
-			boutonAppuye.setStyle("-fx-background-color: #00FF00;");
+			boutonAppuye.setStyle("-fx-background-color: #60a917;");
 		}
 
 	}
