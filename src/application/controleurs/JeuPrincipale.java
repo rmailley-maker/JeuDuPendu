@@ -4,8 +4,12 @@ import java.io.IOException;
 import java.util.Vector;
 
 import application.Utilitaires;
+import javafx.animation.PauseTransition;
+import javafx.application.Platform;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
+import javafx.event.Event;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -18,6 +22,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import metier.*;
 import metier.codeclient.GestionJeu;
 
@@ -101,18 +106,16 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 
 	private void traitementSiLettreIncorrecte(Button boutonAppuye) {
 		gestionJeu.MAJNbErreurs();
+		actualiserBarreDeVie();
+		actualiserDessinPendu();
+		String messageLettreIncorrecte = "Ho non " + gestionJeu.getNomJoueur()
+		+ ", la lettre que tu as entrée n'est pas dans le mot.";
+		zoneDeNotification.setText(messageLettreIncorrecte);
+		gestionJeu.MemoriserLettreChoisie(boutonAppuye.getText().charAt(0));
+		boutonAppuye.setStyle("-fx-background-color: #e51400;");
 		if (gestionJeu.MaxErreursDepasse()) {
 			chargerEcranDeFin(false);
-		} else {
-			actualiserBarreDeVie();
-			actualiserDessinPendu();
-			String messageLettreIncorrecte = "Ho non " + gestionJeu.getNomJoueur()
-			+ ", la lettre que tu as entrée n'est pas dans le mot.";
-			zoneDeNotification.setText(messageLettreIncorrecte);
-			gestionJeu.MemoriserLettreChoisie(boutonAppuye.getText().charAt(0));
-			boutonAppuye.setStyle("-fx-background-color: #e51400;");
 		}
-
 	}
 
 	private void traitementSiLettreCorrecte(Button boutonAppuye, Vector<Integer> positionsLettreEntree,
@@ -121,16 +124,15 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 		char caractereEntree = boutonAppuye.getText().charAt(0);
 		gestionJeu.MemoriserLettreChoisie(caractereEntree);
 
+		actualiserAffichageMot();
+		String messageLettreCorrecte = "Tu as trouvé une lettre qui est correcte dans le mot,"
+				+ " continue ainsi " + gestionJeu.getNomJoueur() + " !!";
+		zoneDeNotification.setText(messageLettreCorrecte);
+		boutonAppuye.setStyle("-fx-background-color: #60a917;");
+
 		if (gestionJeu.ToutTrouve()) {
 			chargerEcranDeFin(true);
-		} else {
-			actualiserAffichageMot();
-			String messageLettreCorrecte = "Tu as trouvé une lettre qui est correcte dans le mot,"
-					+ " continue ainsi " + gestionJeu.getNomJoueur() + " !!";
-			zoneDeNotification.setText(messageLettreCorrecte);
-			boutonAppuye.setStyle("-fx-background-color: #60a917;");
 		}
-
 	}
 
 	private void chargerEcranDeFin(boolean aGagne) {
@@ -141,8 +143,25 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 
 			BorderPane racineActuelle = (BorderPane)(primaryStage.getScene().getRoot());
 			ToolBar toolBar = (ToolBar)racineActuelle.getTop();
-			borderPane.setTop(toolBar);
-			primaryStage.getScene().setRoot(borderPane);
+
+			// Avant d'afficher l'écran de fin, on fait une pause de 2 secondes pour laisser
+			// à l'utilisateur la possibilité de rendre compte de l'état final de la partie.
+			//
+			// Cette pause est implantée en ajoutant un filtre consommateur d'évènements sur
+			// le noeud parent pour éviter de répondre a des évènements qui feraient progresser
+			// la partie dans un état indeterminé, puis en invoquant le changement de scène
+			// apres deux secondes a l'aide d'une PauseTransition.
+			EventHandler<Event> filtreConsommateur = ev -> ev.consume();
+			racineActuelle.addEventFilter(Event.ANY, filtreConsommateur);
+			PauseTransition pauseTransition = new PauseTransition(Duration.seconds(2));
+			pauseTransition.setOnFinished(x -> {
+				Platform.exitNestedEventLoop(pauseTransition, null);
+				borderPane.setTop(toolBar);
+				primaryStage.getScene().setRoot(borderPane);
+				racineActuelle.removeEventFilter(Event.ANY, filtreConsommateur);
+			});
+			pauseTransition.playFromStart();
+			Platform.enterNestedEventLoop(pauseTransition);
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -190,7 +209,7 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 	}
 
 	private void actualiserDessinPendu() {
-		String nomImage = (getPointDeVie() - 1) + "_erreurs_restantes.png";
+		String nomImage = getPointDeVie() + "_vies.png";
 
 		Image dessinPendu = new Image(Ressources.trouveImage(nomImage));
 		imageViewPendu.setImage(dessinPendu);
