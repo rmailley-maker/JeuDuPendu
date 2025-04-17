@@ -9,17 +9,17 @@ import metier.Options;
 public class Utilitaires {
 	private Utilitaires() {
 	}
-	
+
 	public static void changerCouleurDeFondAPartirDOptions(Parent parent, Options options) {
 		parent.setStyle(
-			"-fx-background-color: " +
-			options.getCouleurDuFond().getCouleurHexadecimale() +
-			";");
+				"-fx-background-color: " +
+						options.getCouleurDuFond().getCouleurHexadecimale() +
+				";");
 	}
-	
+
 	public static void changerTailleDePolice(Parent parent, int tailleDePolice) {
 		parent.setStyle(
-			"-fx-font-size: " + tailleDePolice + "px;");
+				"-fx-font-size: " + tailleDePolice + "px;");
 	}
 
 }

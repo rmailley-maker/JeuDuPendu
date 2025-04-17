@@ -23,7 +23,7 @@ public class DialogueOptions extends ControleurAvecFondDeCouleur {
 	 * classe métier Option donc on placera manuellement ce ToggleGroup
 	 * dans l'interface et on lui ajoutera les RadioButtons générés.
 	 */
-    private ToggleGroup groupeBoutonsCouleurDeFond;
+	private ToggleGroup groupeBoutonsCouleurDeFond;
 	@FXML private Label labelMAJOptions;
 	@FXML private Slider tailleDePoliceDuMot;
 	@FXML private ChoiceBox<Options.Dictionnaire> dictionnaire;
@@ -46,7 +46,7 @@ public class DialogueOptions extends ControleurAvecFondDeCouleur {
 		// Remplissage des Controls JavaFX en fonction des valeurs possibles
 		// que peuvent prendre les énumérations de Options.
 		int j=0;
-        this.groupeBoutonsCouleurDeFond = new ToggleGroup();
+		this.groupeBoutonsCouleurDeFond = new ToggleGroup();
 		for (Options.Couleur couleur: Options.Couleur.values()) {
 			j++;
 			RadioButton boutonRadio = new RadioButton(couleur.getTexte());

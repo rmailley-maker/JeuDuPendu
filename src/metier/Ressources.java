@@ -59,6 +59,4 @@ final public class Ressources {
 	public static String trouveImage(String nom) {
 		return Main.class.getResource("../images/" + nom).toExternalForm();
 	}
-
-
 }

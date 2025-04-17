@@ -19,6 +19,7 @@ import javafx.util.Callback;
 import metier.Options;
 import metier.Ressources;
 import metier.codeclient.GestionJeu;
+
 /**
  * Contrôleur de la barre d'outils
  */
@@ -28,14 +29,18 @@ public class BarreOutils {
 	private Stage primaryStage;
 	@FXML
 	private ToolBar barre;
+
 	public BarreOutils(GestionJeu gestionJeu, Options options,Stage primaryStage) {
 		this.gestionJeu = gestionJeu;
 		this.options = options;
 		this.primaryStage = primaryStage;
 	}
+
 	/**
-	 * Action correspondant au clic sur le bouton "jouer". Cette méthode permet de charger
-	 * la vue du jeu et d'initialiser le contrôleur de cette vue.
+	 * Action correspondant au clic sur le bouton "jouer".
+	 * <p>
+	 * Cette méthode permet de charger la vue du jeu et d'initialiser
+	 * le contrôleur de cette vue.
 	 */
 	@FXML void jouer() {
 		try {
@@ -48,15 +53,19 @@ public class BarreOutils {
 			e.printStackTrace();
 		}
 	}
+
 	/**
 	 * Action correspondant au clic sur le bouton "quitter".
 	 */
 	@FXML void quitter() {
 		Platform.exit();
 	}
+
 	/**
-	 * Action correspondant au clic sur le bouton "paramètres". Cette méthode permet de charger la fenêtre
-	 * modale permettant de modifier les options.
+	 * Action correspondant au clic sur le bouton "paramètres".
+	 * <p>
+	 * Cette méthode permet de charger la fenêtre modale permettant
+	 * de modifier les options.
 	 */
 	@FXML void ouvrirDialogueOptions() {
 		Dialog<ButtonType> dialog = new Dialog<>();
@@ -108,9 +117,12 @@ public class BarreOutils {
 			e.printStackTrace();
 		}
 	}
+
 	/**
-	 * Action correspondant au clic sur le bouton "support". Cette méthode permet de charger la fenêtre
-	 * modale permettant d'accéder aux règles du jeu et au support.
+	 * Action correspondant au clic sur le bouton "support".
+	 * <p>
+	 * Cette méthode permet de charger la fenêtre modale permettant d'accéder
+	 * aux règles du jeu et au support.
 	 */
 	@FXML void ouvrirSupport() {
 		Alert support = new Alert(AlertType.INFORMATION);

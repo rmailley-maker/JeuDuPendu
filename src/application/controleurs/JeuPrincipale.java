@@ -37,13 +37,13 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 		this.primaryStage = primaryStage;
 		this.gestionJeu = gestionJeu;
 	}
-	
+
 
 	@FXML
 	protected void initialize() {
 		super.initialize();
 		primaryStage.setTitle("Jeu du pendu - Partie en cours");
-		
+
 		ImageView premierCoeur = (ImageView)barreDeVie.getChildren().getLast();
 		for(int i=1;i<=gestionJeu.getNbMaxErreurs();i++) {
 			ImageView nouveauCoeur = new ImageView();
@@ -51,7 +51,7 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 			nouveauCoeur.setFitWidth(premierCoeur.getFitWidth());
 			barreDeVie.getChildren().add(nouveauCoeur);
 			nouveauCoeur.setImage(premierCoeur.getImage());
-			
+
 		}
 		try {
 			gestionJeu.ChangerDico(Ressources.trouveDictionnaire(
@@ -65,9 +65,9 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 		afficherConseilSiEllipse();
 		Utilitaires.changerTailleDePolice(labelMotADeviner, options.getTailleDePoliceDuMot());
 		actualiserAffichageMot();
-		
+
 	}
-	
+
 	@FXML
 	private void changerAffichageBarreDeVie(ActionEvent e) {
 		CheckBox checkBox = (CheckBox)e.getSource();
@@ -86,7 +86,8 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 			traitementSiLettreDejaEntree();
 		} else {
 			Vector<Integer> positionsLettre = new Vector<Integer>();
-			int nbOccurenceLettre = gestionJeu.ChercherLettreDansMot(lettreChoisi.charAt(0), positionsLettre);
+			int nbOccurenceLettre = gestionJeu.ChercherLettreDansMot(
+					lettreChoisi.charAt(0), positionsLettre);
 
 			if (nbOccurenceLettre > 0) {
 				traitementSiLettreCorrecte(boutonLettre, positionsLettre, nbOccurenceLettre);
@@ -105,7 +106,8 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 		} else {
 			actualiserBarreDeVie();
 			actualiserDessinPendu();
-			String messageLettreIncorrecte = "Ho non " + gestionJeu.getNomJoueur() + ", la lettre que tu as entrée n'est pas dans le mot.";
+			String messageLettreIncorrecte = "Ho non " + gestionJeu.getNomJoueur()
+			+ ", la lettre que tu as entrée n'est pas dans le mot.";
 			zoneDeNotification.setText(messageLettreIncorrecte);
 			gestionJeu.MemoriserLettreChoisie(boutonAppuye.getText().charAt(0));
 			boutonAppuye.setStyle("-fx-background-color: #e51400;");
@@ -123,7 +125,8 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 			chargerEcranDeFin(true);
 		} else {
 			actualiserAffichageMot();
-			String messageLettreCorrecte = "Tu as trouvé une lettre qui est correcte dans le mot, continue ainsi " + gestionJeu.getNomJoueur() + " !!";
+			String messageLettreCorrecte = "Tu as trouvé une lettre qui est correcte dans le mot,"
+					+ " continue ainsi " + gestionJeu.getNomJoueur() + " !!";
 			zoneDeNotification.setText(messageLettreCorrecte);
 			boutonAppuye.setStyle("-fx-background-color: #60a917;");
 		}
@@ -135,7 +138,7 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 			FXMLLoader loader = new FXMLLoader(Ressources.trouveFXML("Fin.fxml"));
 			loader.setController(new Fin(gestionJeu, options, primaryStage, aGagne));
 			BorderPane borderPane = loader.load();
-			
+
 			BorderPane racineActuelle = (BorderPane)(primaryStage.getScene().getRoot());
 			ToolBar toolBar = (ToolBar)racineActuelle.getTop();
 			borderPane.setTop(toolBar);
@@ -167,8 +170,8 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 
 	private void traitementSiLettreDejaEntree() {
 		String nomJoueur = gestionJeu.getNomJoueur();
-		zoneDeNotification.setText(nomJoueur + ". Tu as déjà saisie la lettre que tu viens de saisir.");
-
+		zoneDeNotification.setText(
+				nomJoueur + ". Tu as déjà saisie la lettre que tu viens de saisir.");
 	}
 
 
@@ -179,27 +182,27 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 		for (int i = 1; i < childrens.size(); i++) {
 			childrens.get(i).setVisible(i <= pointDeVie);
 		}
-		
+
 	}
-	
+
 	private int getPointDeVie() {
 		return gestionJeu.getNbMaxErreurs() - gestionJeu.getNbErreurs() + 1;
 	}
-	
+
 	private void actualiserDessinPendu() {
 		String nomImage = (getPointDeVie() - 1) + "_erreurs_restantes.png";
-		
+
 		Image dessinPendu = new Image(Ressources.trouveImage(nomImage));
 		imageViewPendu.setImage(dessinPendu);
 	}
 
 	private void afficherConseilSiEllipse() {
 		if (options.getTailleDePoliceDuMot() > Options.TAILLE_DE_POLICE_PAR_DEFAUT &&
-			gestionJeu.getMotMystere().length() > 7) {
+				gestionJeu.getMotMystere().length() > 7) {
 			zoneDeNotification.setText(
 					"Conseil: si vous voyez des ellipses('...') dans le mot à trouver, " +
-					"redimensionnez votre fenêtre pour afficher pleinement celui-ci."
-			);
+							"redimensionnez votre fenêtre pour afficher pleinement celui-ci."
+					);
 		}
 	}
 }
