@@ -151,6 +151,7 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 			// le noeud parent pour éviter de répondre a des évènements qui feraient progresser
 			// la partie dans un état indeterminé, puis en invoquant le changement de scène
 			// apres deux secondes a l'aide d'une PauseTransition.
+			zoneDeNotification.setText("Fin de partie ! Affichage de l'écran de fin dans 2 secondes.");
 			EventHandler<Event> filtreConsommateur = ev -> ev.consume();
 			racineActuelle.addEventFilter(Event.ANY, filtreConsommateur);
 			PauseTransition pauseTransition = new PauseTransition(Duration.seconds(2));
