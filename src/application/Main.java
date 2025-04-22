@@ -46,7 +46,7 @@ public class Main extends Application {
 			primaryStage.show();
 
 		} catch(Exception e) {
-			e.printStackTrace();
+			Utilitaires.afficherErreurChargementRessourceEtQuitterApplication("BarreOutils.fxml ou Introduction.fxml");
 		}
 	}
 

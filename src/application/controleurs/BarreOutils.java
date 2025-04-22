@@ -50,7 +50,7 @@ public class BarreOutils {
 			borderPane.setTop(barre);
 			primaryStage.getScene().setRoot(borderPane);
 		}catch(IOException e) {
-			e.printStackTrace();
+			Utilitaires.afficherErreurChargementRessourceEtQuitterApplication(e.getMessage());
 		}
 	}
 
@@ -114,7 +114,7 @@ public class BarreOutils {
 			dialog.getDialogPane().getStylesheets().add(Ressources.trouveCSS("dialog.css"));
 			dialog.showAndWait();
 		} catch (Exception e) {
-			e.printStackTrace();
+			Utilitaires.afficherErreurChargementRessourceEtQuitterApplication(e.getMessage());
 		}
 	}
 

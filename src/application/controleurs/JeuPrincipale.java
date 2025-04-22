@@ -63,7 +63,8 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 					options.getDictionnaire().getNomDeFichier()));
 		}
 		catch (IOException e) {
-			e.printStackTrace();
+			Utilitaires.afficherErreurChargementRessourceEtQuitterApplication(
+					e.getMessage());
 		}
 		zoneDeNotification.setText("");
 		gestionJeu.InitialiserPartie();
@@ -163,9 +164,8 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 			});
 			pauseTransition.playFromStart();
 			Platform.enterNestedEventLoop(pauseTransition);
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
+		} catch (Exception e) {
+			Utilitaires.afficherErreurChargementRessourceEtQuitterApplication(e.getMessage());
 		}
 	}
 
@@ -212,8 +212,13 @@ public class JeuPrincipale extends ControleurAvecFondDeCouleur {
 	private void actualiserDessinPendu() {
 		String nomImage = getPointDeVie() + "_vies.png";
 
-		Image dessinPendu = new Image(Ressources.trouveImage(nomImage));
-		imageViewPendu.setImage(dessinPendu);
+		try {
+			Image dessinPendu = new Image(Ressources.trouveImage(nomImage));
+			imageViewPendu.setImage(dessinPendu);
+		} catch (IOException e) {
+			Utilitaires.afficherErreurChargementRessourceEtQuitterApplication(
+					e.getMessage());
+		}
 	}
 
 	private void afficherConseilSiEllipse() {
